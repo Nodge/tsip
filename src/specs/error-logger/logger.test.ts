@@ -30,8 +30,9 @@ describe("BaseError", () => {
     });
 
     it("should accept any value with unknown type", () => {
-        logger.error("message" as unknown);
-        logger.error(123 as unknown);
-        logger.error({} as unknown);
+        const values: unknown[] = ["message", 123, {}];
+        for (const value of values) {
+            logger.error(value);
+        }
     });
 });
